@@ -44,7 +44,7 @@ export function HeroIllustration({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="group"
-      aria-label="Interactive designer illustration sitting and thinking"
+      aria-label="Interactive illustration of Akshat Mishra"
       style={{ transformOrigin: '0px 0px' }}
     >
       <defs>
@@ -112,11 +112,11 @@ export function HeroIllustration({
           y="192"
           fontSize="27.6"
           textAnchor="start"
-          aria-label="A good shit idea takes time."
+          aria-label="A good idea takes time."
         >
           A good{' '}
           <tspan className="struck">
-            <tspan>shit</tspan>
+            <tspan>solution</tspan>
           </tspan>{' '}
           takes time.
         </text>

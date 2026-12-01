@@ -5,35 +5,43 @@ export interface HeroHoverLine {
 }
 
 export const HERO_PROFILE = {
-  name: 'AKSHAT',
-  role: 'PRODUCT DESIGNER',
-  location: 'SAN FRANCISCO, CA',
-  timeZone: 'America/Los_Angeles',
-  timeZoneAbbr: 'PST',
-  email: 'hello@akshat.design',
-  bioHead: 'Designing software with craft',
-  bioLine2: 'Building interfaces, design systems and',
-  bioLine3: 'interactive experiences for the web.',
+  name: 'AKSHAT MISHRA',
+  role: 'FORWARD DEPLOYED ENGINEER',
+  location: 'INDORE, INDIA',
+  timeZone: 'Asia/Kolkata',
+  timeZoneAbbr: 'IST',
+  email: '09akshatmishra@gmail.com',
+  bioHead: 'Engineering for the real world',
+  bioLine2: 'Building and deploying software that',
+  bioLine3: 'solves problems where they happen.',
   guideIdle: 'Click around',
-  guideActive: 'Click around · ESC to reset',
-  aboutTitle: 'About Akshat',
-  aboutCopy:
-    'Product designer & creative technologist obsessed with tactile interfaces, micro-interactions, and thoughtful systems.',
+  guideActive: 'Click around - ESC to reset',
+  aboutTitle: 'About Akshat Mishra',
+  workTitle: 'Selected Work',
+  aboutCopy: [
+    'I am a Forward Deployed Engineer and a B.Tech Computer Science student specializing in Information & Cybersecurity at Shri Vaishnav Vidyapeeth Vishwavidyalaya in Indore.',
+    'At my internship at enerzyAI, I built and deployed a loan disbursement system using Go and TypeScript, integrating Clerk and Digio to automate document verification and e-KYC. The Digio-powered workflow is projected to reduce manual verification time by around 40%.',
+    'I also added automated tests and GitHub Actions CI pipelines to improve reliability and deployment efficiency. I am currently exploring machine learning, AI, browser automation, cloud architecture, Kubernetes, and Spring Boot.',
+  ],
+  education: 'B.Tech Computer Science (Information & Cybersecurity), Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore | Aug 2023-Oct 2027',
+  experience: 'Intern at enerzyAI | Sep 2025-Feb 2026',
+  technicalSkills: [
+    { label: 'Languages', detail: 'JavaScript, TypeScript, Python, Go, C++, Java' },
+    { label: 'Frontend', detail: 'React.js, Next.js, Redux Toolkit, Tailwind CSS, Remix, Shadcn/UI, Framer Motion, GSAP' },
+    { label: 'Backend', detail: 'Node.js, Express.js, FastAPI, REST APIs, GraphQL, Socket.io, Microservices, RabbitMQ' },
+    { label: 'Databases', detail: 'MongoDB, PostgreSQL, Redis, Firebase, MySQL' },
+    { label: 'Cloud & Tools', detail: 'Docker, Azure, AWS, Cloudinary, Git, GitHub Actions, CI/CD' },
+  ],
+  socialLinks: [
+    { label: 'GitHub', href: 'https://github.com/Cryptid09' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akshat-mishra-947973289/' },
+    { label: 'Email', href: 'mailto:09akshatmishra@gmail.com' },
+  ],
   workProjects: [
     {
-      title: 'Design System Architecture',
-      tag: 'Systems · 2026',
-      summary: 'Tokenized component library and motion primitives across web apps.',
-    },
-    {
-      title: 'Interactive Web Lab',
-      tag: 'Motion · 2026',
-      summary: 'Physics-driven SVG experiments, boiling line shaders, and UI toys.',
-    },
-    {
-      title: 'Enterprise AI Workspace',
-      tag: 'Product · 2025',
-      summary: 'Streamlined dashboards and agentic workflows for complex operations.',
+      title: 'Loan Disbursement & e-KYC System',
+      tag: 'enerzyAI | Internship | 2025-26',
+      summary: 'Built and deployed a loan disbursement workflow with Go, TypeScript, Clerk, and Digio. Automated document verification and e-KYC, with a projected 40% reduction in manual verification time. Added automated tests and GitHub Actions CI.',
     },
   ],
 };
@@ -55,7 +63,7 @@ export const GLITCH_CONFIG = {
   slices: 5,
   blocks: 2,
   fps: 16,
-  code: 'await shit.idea();',
+  code: 'shipToProduction();',
   hoverTime: 0.22,
 } as const;
 
@@ -66,8 +74,8 @@ export const CODE_BOX = {
 } as const;
 
 export const HOVER_LINES: Record<'character' | 'roll' | 'poop-sign' | 'flush', HeroHoverLine> = {
-  character: { prefix: 'Akshat, ', highlight: 'thinker', suffix: ' designer.' },
-  roll: { prefix: 'Pull for ', highlight: 'paper', suffix: ' ideas.' },
+  character: { prefix: 'Akshat, ', highlight: 'builder', suffix: ' engineer.' },
+  roll: { prefix: 'Pull for ', highlight: 'work', suffix: ' details.' },
   'poop-sign': { prefix: 'Say hi. ', highlight: 'Knock first.' },
   flush: { prefix: 'Not convinced? ', highlight: 'Flush', suffix: ' Start again.' },
 };

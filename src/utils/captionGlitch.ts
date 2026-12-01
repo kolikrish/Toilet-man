@@ -76,12 +76,12 @@ export function createCaptionController(svg: SVGSVGElement): CaptionController {
 
   /**
    * Places the curved hand-drawn bezier strikethrough & tilted "idea" fix
-   * directly over "shit" using exact `STRIKE_CONFIG` & `FIX_HAND` geometry.
+   * directly over the struck caption word using `STRIKE_CONFIG` & `FIX_HAND`.
    */
   const placeStrike = () => {
     if (!captionText || !strikePath) return;
     const struckSpan = captionText.querySelector<SVGTSpanElement>('.struck');
-    const word = struckSpan?.textContent || 'shit';
+    const word = struckSpan?.textContent || 'solution';
     const full = captionText.textContent || '';
     const idx = full.indexOf(word);
     if (idx < 0) return;
