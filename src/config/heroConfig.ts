@@ -166,8 +166,8 @@ export const QUIET_INTRO = {
 } as const;
 
 export const POSTER_LAYOUT = {
-  heroSize: 66,
-  heroY: -2.64,
+  heroSize: 74,
+  heroY: 0,
   beside: 4.048,
   over: 2.759,
   artMinSize: 26.95,
