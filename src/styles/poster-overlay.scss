@@ -70,6 +70,17 @@ html:is(.view-about, .sheets-out) .pt * {
 
 .pt .top .mail {
   grid-column: 11 / -1;
+  margin-top: calc(var(--hs) * -0.25);
+}
+
+.pt .top .mail-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+  font-size: 0.78em;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 
 .pt .top .sub,

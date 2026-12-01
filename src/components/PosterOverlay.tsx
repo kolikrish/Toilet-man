@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from 'react';
 import { HERO_PROFILE } from '../config/heroConfig';
+import resumePdfUrl from '../assets/akshatCV -1.pdf?url';
 
 interface PosterOverlayProps {
   topRef: RefObject<HTMLElement | null>;
@@ -73,7 +74,7 @@ export function PosterOverlay({
           <time className="sub">{clock}</time>
         </p>
 
-        <p className="mail">
+        <div className="mail">
           <span className="mail-label" aria-live="polite">
             {mailLabel}
           </span>
@@ -95,7 +96,19 @@ export function PosterOverlay({
           >
             {HERO_PROFILE.email.toUpperCase()}
           </a>
-        </p>
+          <nav className="mail-socials" aria-label="Social profiles and resume">
+            {HERO_PROFILE.socialLinks
+              .filter((link) => link.label !== 'Email')
+              .map((link) => (
+                <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+                  {link.label.toUpperCase()}
+                </a>
+              ))}
+            <a href={resumePdfUrl} download="Akshat-Mishra-Resume.pdf">
+              RESUME
+            </a>
+          </nav>
+        </div>
       </header>
 
       <p ref={blRef} className="bl">
