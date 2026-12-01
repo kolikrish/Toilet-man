@@ -1,0 +1,382 @@
+﻿/* ============================================================
+   Interactive SVG Objects & Hover Inversions
+   ============================================================ */
+.obj {
+  cursor: pointer;
+  outline: none;
+}
+
+.obj,
+#character {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.obj [fill='white'] {
+  transition: fill 0.12s;
+}
+
+#scene [data-layer$='hatching lines'] {
+  pointer-events: none;
+}
+
+html [stroke='#111111'],
+html [stroke='#161616'] {
+  stroke: var(--ink);
+}
+
+html [fill='#111111'],
+html [fill='#161616'] {
+  fill: var(--solid);
+}
+
+html #scene [fill='white'],
+html #light-switch [fill='white'] {
+  fill: var(--fill);
+}
+
+/* Hover & focus fill inversion for interactive objects (except #roll) */
+html #scene .obj:not(#roll):is(:hover:where(html:not(.touch) *), .pressed, :focus-visible) [fill='white'],
+html #light-switch:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible) [fill='white'] {
+  fill: var(--pop);
+}
+
+.obj:not(#roll):is(:hover:where(html:not(.touch) *), .pressed, :focus-visible) [stroke='white'] {
+  stroke: var(--ink);
+}
+
+/* Inner lines & labels turn --on-pop (white in light mode, navy in dark mode) on hover */
+:is(#poop-sign, #light-switch, #flush):is(:hover:where(html:not(.touch) *), .pressed, :focus-visible)
+  :is(
+    [data-layer='Vector 94'],
+    [data-layer='Vector 95'],
+    [data-layer='Vector 96'],
+    [data-layer='Vector 97'],
+    [data-layer='Vector 98'],
+    [data-layer='Plate face'],
+    [data-layer='Plate front edge'],
+    [data-layer^='ON '],
+    [data-layer^='OFF '],
+    #light-toggle path,
+    .lt-copy path,
+    [data-layer='Lever highlight']
+  ) {
+  stroke: var(--on-pop, white);
+}
+
+html[data-palette='dark']
+  #light-switch:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible)
+  [stroke='#111111'] {
+  stroke: var(--on-pop);
+}
+
+.lt-half > g {
+  transform-box: view-box;
+}
+
+/* Mono tint overrides (Lights On) */
+html:not([data-palette='dark']) #roll [data-layer='Roll and hanging sheet'] {
+  fill: #ffffff !important;
+}
+
+html:not([data-palette='dark']) #poop-sign [data-layer='Vector 99'] {
+  fill: #ffffff !important;
+}
+
+html:not([data-palette='dark'])
+  #poop-sign:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible)
+  :is([data-layer='Board fill'], #pt-panel) {
+  fill: var(--pop) !important;
+}
+
+html:not([data-palette='dark'])
+  #light-switch:not(:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible))
+  .pt-toggle {
+  fill: #ffffff !important;
+}
+
+html:not([data-palette='dark'])
+  #light-switch:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible)
+  .pt-toggle {
+  fill: var(--pop) !important;
+}
+
+html:not([data-palette='dark']) #scene [data-layer='Flower part 1'] {
+  fill: #ffffff !important;
+}
+
+html:not([data-palette='dark']) #scene [data-layer='Flower part 2'] {
+  fill: #f4976c !important;
+}
+
+html:not([data-palette='dark']) #scene [data-layer='Flower part 3'],
+html:not([data-palette='dark']) #scene [data-layer='Flower part 4'] {
+  fill: #b4dfe5 !important;
+}
+
+html[data-palette='dark'] #scene [data-layer='Flower part 1'],
+html[data-palette='dark'] #scene [data-layer='Flower part 2'],
+html[data-palette='dark'] #scene [data-layer='Flower part 3'],
+html[data-palette='dark'] #scene [data-layer='Flower part 4'] {
+  fill: var(--paper) !important;
+}
+
+[data-layer='Pulled-out word'] {
+  fill: var(--ink);
+}
+
+html[data-palette='dark'] .code-g rect[fill='#111111'] {
+  fill: #16243f;
+}
+
+/* ============================================================
+   Character Breathing, Sunglasses Glance, Hover Photo & Spiral Eyes
+   ============================================================ */
+#glasses {
+  transform-box: view-box;
+  transform-origin: 757.5px 297px;
+  transition: transform 0.18s ease-out;
+}
+
+.glance #glasses {
+  transform: rotate(-9deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #upper {
+    animation: breathe 3.8s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+}
+
+#character {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+#photo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  // filter: grayscale(1) contrast(1.08);
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+html[data-palette='dark'] #photo {
+  filter: url(#photo-edge) grayscale(1) brightness(var(--photo-bright, 1.25))
+    contrast(var(--photo-contrast, 1.12));
+}
+
+.reveal #character {
+  opacity: 0;
+}
+
+.reveal #photo {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s;
+}
+
+#photo-eyes {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.reveal #photo-eyes {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s;
+}
+
+#photo-eyes .spiral {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #photo-eyes .spiral {
+    animation: spin 1.3s step-end infinite;
+  }
+
+  #photo-eyes .spiral + .spiral {
+    animation-delay: -0.45s;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    14% {
+      transform: rotate(48deg);
+    }
+    27% {
+      transform: rotate(105deg);
+    }
+    43% {
+      transform: rotate(160deg);
+    }
+    56% {
+      transform: rotate(222deg);
+    }
+    71% {
+      transform: rotate(270deg);
+    }
+    86% {
+      transform: rotate(318deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+.hero:not(.reveal) #photo-eyes .spiral {
+  animation: none;
+}
+
+[data-layer='Ground'] > * {
+  transition: opacity 0.2s;
+}
+
+.reveal [data-layer='Ground'] > :not(.flower-ground) {
+  opacity: 0;
+}
+
+/* ============================================================
+   Poop Sign Pendulum Sway & Swing
+   ============================================================ */
+#poop-board {
+  transform-box: view-box;
+  transform-origin: 76px 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #poop-board {
+    animation: sway 3.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #poop-board.swinging {
+    animation: swing 1.6s cubic-bezier(0.35, 0.55, 0.45, 1);
+  }
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(0);
+  }
+  14% {
+    transform: rotate(9deg);
+  }
+  34% {
+    transform: rotate(-6deg);
+  }
+  54% {
+    transform: rotate(3.5deg);
+  }
+  74% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+#poop-sign .poop-back,
+#poop-sign.back :is(text:not(.poop-back), .poop-heart) {
+  display: none;
+}
+
+#poop-sign.back .poop-back {
+  display: inline;
+}
+
+#poop-sign:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible) text {
+  fill: var(--on-pop, white);
+}
+
+#poop-sign:is(:hover:where(html:not(.touch) *), .pressed, :focus-visible) .poop-heart {
+  fill: var(--on-pop, white);
+  stroke: var(--on-pop, white);
+}
+
+#poop-sign [data-layer='Vector 99'] {
+  stroke-width: 2px;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.35);
+}
+
+/* ============================================================
+   Flush Lever
+   ============================================================ */
+#flush-lever {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  transition: transform 0.15s;
+}
+
+.flushing #flush-lever {
+  transform: rotate(16deg);
+}
+
+/* ============================================================
+   Slogan (#caption), Hand Strike (#pt-strike) & Code Badge (.cap-code)
+   ============================================================ */
+#caption {
+  font-family: 'Inria Serif', Georgia, serif;
+  fill: var(--slogan-ink);
+  font-weight: var(--pt-title-w, 700);
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+#caption .struck {
+  text-decoration: none !important;
+}
+
+#caption-glitch {
+  font-family: 'Inria Serif', Georgia, serif;
+  font-weight: var(--pt-title-w, 700);
+  pointer-events: none;
+}
+
+.cap-code {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 0.84em;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.pt-strike {
+  pointer-events: none;
+  stroke: var(--accent);
+}
+
+html:is(.intro, .cap-unstruck:not(.pt-striking)) .pt-strike {
+  visibility: hidden;
+}
+
+.pt-fix {
+  stroke: none;
+  fill: var(--accent);
+}
+

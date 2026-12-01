@@ -1,0 +1,24 @@
+﻿/* ============================================================
+   Center Hero SVG Illustration
+   ============================================================ */
+.hero {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, calc(var(--hero-h) * var(--vh) * 780 / 800));
+  height: auto;
+  display: block;
+  overflow: visible;
+  transform: translate(var(--hero-x), calc(var(--hero-y) - var(--hero-lift, 0px)));
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.45s ease 0.25s;
+}
+
+html.portrait .hero {
+  --hero-h: 82;
+  --hero-y: -2vh;
+  width: calc(var(--hero-h) * 1vw);
+  max-height: 100svh;
+}
+

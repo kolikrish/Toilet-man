@@ -1,0 +1,139 @@
+﻿/* ============================================================
+   Light-weight Overlays (About & Work Sheets)
+   ============================================================ */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vmin, 40px);
+  background: color-mix(in srgb, var(--wall) 84%, transparent);
+  backdrop-filter: blur(8px);
+  animation: overlay-fade 0.24s ease forwards;
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-card {
+  width: min(560px, 100%);
+  background: var(--paper);
+  color: var(--ink-1);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: clamp(22px, 3.2vmin, 34px);
+  box-shadow: 6px 6px 0 var(--ink);
+  animation: card-rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.overlay-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.overlay-close {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink-1);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.overlay-close:hover,
+.overlay-close:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+.overlay-title {
+  margin: 0 0 10px;
+  font-family: 'Inria Serif', Georgia, serif;
+  font-size: clamp(24px, 3vmin, 32px);
+  font-weight: 700;
+}
+
+.overlay-copy {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.work-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.work-item {
+  border: 1.5px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  border-radius: 4px;
+  padding: 14px 16px;
+  transition: border-color 0.14s, transform 0.14s;
+}
+
+.work-item:hover {
+  border-color: var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.work-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.work-item-title {
+  font-weight: 500;
+  color: var(--ink-1);
+}
+
+.work-item-tag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.work-item-summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
