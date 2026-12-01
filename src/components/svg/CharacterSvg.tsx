@@ -1,4 +1,4 @@
-import jackyPhotoLegs from '../../assets/jacky-photo-legs.png';
+import akshatPhoto from '../../assets/akshat-mishra.png';
 
 interface CharacterSvgProps {
   isDark: boolean;
@@ -331,20 +331,28 @@ export function CharacterSvg({ isDark, onHover, onClick }: CharacterSvgProps) {
         </g>
       </g>
 
-      {/* Real cutout photo revealed on hover (`P = { scale: 0.92, lift: 14, x: 865, y: 595 }`) */}
+      {/* Portrait revealed on hover, sized to the character's head-to-floor area. */}
       <image
         id="photo"
-        href={jackyPhotoLegs}
-        x="493.32"
-        y="145.84"
-        width="386.40"
-        height="771.88"
-        preserveAspectRatio="xMidYMax meet"
+        href={akshatPhoto}
+        x="446"
+        y="146"
+        width="467"
+        height="700"
+        preserveAspectRatio="xMidYMin meet"
         aria-hidden="true"
       />
 
-      {/* Hand-drawn Spiral Eyes aligned over #photo glasses */}
-      <g id="photo-eyes" aria-hidden="true" transform="translate(567.8 216.5) scale(0.4877)">
+      {/* Reuse the illustrated frames over the portrait, outside the fading character group. */}
+      {/* <use
+        id="photo-glasses"
+        href="#glasses"
+        transform="translate(423 158) scale(0.34)"
+        aria-hidden="true"
+      /> */}
+
+      {/* Hand-drawn Spiral Eyes aligned to the portrait's eyes. */}
+      <g id="photo-eyes" aria-hidden="true" transform="translate(594 230) scale(0.34)">
         <g stroke="white" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" fill="none">
           <path d="M80.7 49.7C80.7 54.3 79.2 58.7 77.4 62.5C76 65.9 74.3 69.1 71.6 72.2C68.7 75.6 65.4 78.5 62.1 81C59.2 83.7 55.9 85.7 51.9 86.7C47.6 87.7 43 88.3 38.4 88.6C34.1 89.2 30 88.8 26.1 87.8C22.4 86.7 19.2 84.8 16.6 82.4C13.8 80.1 10.8 77.2 8.3 73.9C6.2 70.8 4.6 67.4 3.9 63.5C2.9 59 2.2 54.4 2.3 49.9C2.7 45.1 3.9 40.7 5.6 37C7.4 33.3 9.6 29.6 11.9 26.4C13.9 23.4 16.2 20.5 18.9 17.7C21.5 15 24.9 12.9 29 11.8C33.2 10.8 37.4 10.2 41.8 10.2C46.2 10.2 50.3 11.2 54 13.1C57.8 14.9 61.6 17.1 64.9 19.4C67.9 21.8 70.5 24.8 73.3 28.1C76.4 31.4 78.6 34.9 79.4 38.4C80.2 41.5 80.6 45.3 80.7 49.7Z" />
           <path d="M185.1 40.9C184.8 45.4 183.9 49.9 182.6 54C181.6 57.7 179.8 61.1 177 64.7C174.2 68.6 171 71.9 167.8 74C164.9 76 161.5 77.7 158 78.6C154.4 79.5 150.6 80 146.8 80.2C142.5 80.1 137.9 79.1 133.5 77.8C129.4 76.9 126 75.3 123 73.2C119.7 70.7 116.7 67.6 114.1 64.6C111.7 62.3 110.1 59.3 109.5 55.3C109 50.9 108.7 46.5 108.5 42.7C108 38.6 108.3 34.2 109.8 30.1C111.6 26.1 113.6 22.5 116.3 18.7C119 15.1 121.6 12.3 124.3 10C126.9 7.7 130.6 5.8 134.8 4.5C138.4 3.3 142 2.8 145.8 2.9C149.8 2.9 154.2 4 158.5 5.9C162.4 7.5 165.6 9.1 168.4 10.8C171.6 12.7 174.6 15.6 177.2 19C180.1 22.4 182.6 25.7 184.2 29.2C185.3 32.9 185.5 36.8 185.1 40.9Z" />
